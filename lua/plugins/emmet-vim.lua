@@ -1,4 +1,4 @@
 return {
   "mattn/emmet-vim",
-  ft = { "html", "css", "javascript", "typescript", "jsx", "tsx" },
+  ft = { "html", "css", "javascript", "javascriptreact", "typescript", "typescriptreact" },
 }

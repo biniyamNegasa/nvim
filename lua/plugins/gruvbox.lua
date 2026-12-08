@@ -1,3 +1,4 @@
 return {
-  "morhetz/gruvbox",
+  "ellisonleao/gruvbox.nvim",
+  lazy = true,
 }

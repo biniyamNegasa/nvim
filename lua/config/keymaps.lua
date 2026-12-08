@@ -4,8 +4,15 @@
 
 -- Export typst to pdf
 vim.api.nvim_create_user_command("TypstExport", function()
+  local client = vim.lsp.get_clients({ bufnr = 0, name = "tinymist" })[1]
+  if not client then
+    vim.notify("tinymist is not attached to this buffer", vim.log.levels.WARN)
+    return
+  end
+
   local file = vim.api.nvim_buf_get_name(0)
-  vim.lsp.buf_request(0, "workspace/executeCommand", {
+  client:exec_cmd({
+    title = "Export PDF",
     command = "tinymist.exportPdf",
     arguments = {
       file,
@@ -18,7 +25,7 @@ vim.api.nvim_create_user_command("TypstExport", function()
         ppi = 144,
       },
     },
-  }, function(err)
+  }, { bufnr = 0 }, function(err)
     if err then
       vim.notify("Tinymist export failed: " .. err.message, vim.log.levels.ERROR)
     else
@@ -26,17 +33,3 @@ vim.api.nvim_create_user_command("TypstExport", function()
     end
   end)
 end, {})
-
--- CompetiTest related
-
-vim.keymap.set("n", "<F5>", function()
-  vim.cmd("CompetiTest run")
-end, { desc = "Run testcases" })
-
-vim.keymap.set("n", "<F6>", function()
-  vim.cmd("CompetiTest receive problem")
-end, { desc = "Receive problem" })
-
-vim.keymap.set("n", "<F7>", function()
-  vim.cmd("CompetiTest receive contest")
-end, { desc = "Receive contest" })

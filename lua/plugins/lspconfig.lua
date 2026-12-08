@@ -3,6 +3,7 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
+        ty = { enabled = false },
         ruby_lsp = {
           -- Disable Mason to prevent issues with multiple Ruby versions
           mason = false,

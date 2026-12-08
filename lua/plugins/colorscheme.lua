@@ -4,7 +4,7 @@ local file_path = vim.fn.expand("~/.config/omarchy/current/theme/neovim.lua")
 local default = {
   "LazyVim/LazyVim",
   opts = {
-    colorscheme = "gruvbox",
+    colorscheme = "bamboo",
   },
 }
 
